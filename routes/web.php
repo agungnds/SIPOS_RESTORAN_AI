@@ -47,7 +47,11 @@ Route::get('/_init', function () {
 });
 
 Route::get('/', function (Request $request) {
-    if ($request->user()?->isChef()) {
+    if (! $request->user()) {
+        return redirect()->route('login');
+    }
+
+    if ($request->user()->isChef()) {
         return redirect()->route('kitchen.index');
     }
 
