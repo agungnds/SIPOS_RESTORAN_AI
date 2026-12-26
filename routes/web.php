@@ -21,19 +21,29 @@ Route::get('/_init', function () {
         abort(404);
     }
 
-    if (! Schema::hasTable('users')) {
-        Artisan::call('migrate', ['--force' => true]);
-    }
+    try {
+        if (! Schema::hasTable('users')) {
+            Artisan::call('migrate', ['--force' => true]);
+        }
 
-    if (User::count() === 0) {
-        Artisan::call('db:seed', ['--force' => true]);
-    }
+        if (User::count() === 0) {
+            Artisan::call('db:seed', ['--force' => true]);
+        }
 
-    return response()->json([
-        'status' => 'ok',
-        'users' => User::count(),
-        'products' => Product::count(),
-    ]);
+        return response()->json([
+            'status' => 'ok',
+            'users' => User::count(),
+            'products' => Product::count(),
+        ]);
+    } catch (Throwable $e) {
+        return response()->json([
+            'status' => 'error',
+            'message' => $e->getMessage(),
+            'location' => $e->getFile().':'.$e->getLine(),
+            'pgsql_loaded' => extension_loaded('pdo_pgsql'),
+            'has_db_url' => (bool) (getenv('POSTGRES_URL') ?: getenv('DATABASE_URL')),
+        ], 500);
+    }
 });
 
 Route::get('/', function (Request $request) {
