@@ -18,9 +18,10 @@
 @section('content')
 <div class="max-w-md mx-auto bg-white rounded-2xl border border-slate-200 shadow-sm p-6 font-mono text-xs text-slate-800">
     <div class="text-center border-b border-dashed border-slate-300 pb-4">
-        <div class="text-lg font-extrabold tracking-tight font-sans">NUSANTARA RESTO</div>
-        <div class="text-[11px] text-slate-500">Jl. Merdeka Raya No. 88, Indonesia</div>
-        <div class="text-[11px] text-slate-500">Telp: (021) 555-0199</div>
+        <div class="text-lg font-extrabold tracking-tight font-sans uppercase">{{ $setting->restaurant_name }}</div>
+        @if($setting->receipt_header)
+            <div class="text-[11px] text-slate-500 whitespace-pre-line mt-1">{{ $setting->receipt_header }}</div>
+        @endif
         @if($order->status->value === 'cancelled')
             <div class="mt-2 inline-block px-3 py-0.5 rounded bg-rose-100 text-rose-800 font-bold uppercase">
                 TRANSAKSI DIBATALKAN (VOID)
@@ -101,9 +102,17 @@
         </div>
     @endif
 
-    <div class="pt-4 text-center text-[11px] text-slate-500 space-y-0.5">
-        <p class="font-semibold text-slate-700">Terima kasih atas kunjungan Anda!</p>
-        <p>Selamat menikmati hidangan Nusantara Resto.</p>
-    </div>
+    <div class="pt-4 text-center text-[11px] text-slate-500 space-y-0.5 whitespace-pre-line">{{ $setting->receipt_footer ?: "Terima kasih atas kunjungan Anda!\nSelamat menikmati hidangan kami." }}</div>
 </div>
+
+@if(request()->boolean('embed'))
+    @push('scripts')
+    <script>
+        window.addEventListener('load', () => {
+            window.focus();
+            window.print();
+        });
+    </script>
+    @endpush
+@endif
 @endsection

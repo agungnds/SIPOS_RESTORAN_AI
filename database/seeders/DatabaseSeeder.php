@@ -11,6 +11,7 @@ use App\Models\Category;
 use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Product;
+use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -20,6 +21,11 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        // 0. Seed Default Restaurant Settings
+        if (Setting::count() === 0) {
+            Setting::create(Setting::defaults());
+        }
+
         // 1. Seed 3 Role Users
         $superUser = User::updateOrCreate(
             ['email' => 'superuser@restopos.test'],

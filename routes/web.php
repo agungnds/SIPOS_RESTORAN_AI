@@ -7,6 +7,7 @@ use App\Http\Controllers\KitchenController;
 use App\Http\Controllers\PosController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\SalesReportController;
+use App\Http\Controllers\SettingController;
 use App\Http\Controllers\UserController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -55,8 +56,10 @@ Route::middleware(['auth', 'active'])->group(function () {
         Route::patch('/reports/orders/{order}/cancel', [SalesReportController::class, 'cancel'])->name('reports.orders.cancel');
     });
 
-    // Menu Kelola Pengguna & Hak Akses (Khusus Super User)
+    // Menu Kelola Pengguna & Pengaturan (Khusus Super User)
     Route::middleware('role:super_user')->group(function () {
         Route::resource('users', UserController::class)->only(['index', 'store', 'update', 'destroy']);
+        Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
+        Route::put('/settings', [SettingController::class, 'update'])->name('settings.update');
     });
 });

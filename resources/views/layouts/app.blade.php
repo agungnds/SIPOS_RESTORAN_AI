@@ -1,10 +1,11 @@
+@php($appSetting = \App\Models\Setting::current())
 <!DOCTYPE html>
 <html lang="id" class="h-full bg-slate-50">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'POS Restoran') — {{ config('app.name') }}</title>
+    <title>@yield('title', 'POS Restoran') — {{ $appSetting->restaurant_name }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="h-full font-sans text-slate-800 antialiased">
@@ -16,8 +17,8 @@
                 <span class="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 font-bold flex items-center justify-center text-xl shadow-sm">
                     🍽️
                 </span>
-                <div>
-                    <div class="font-bold text-base tracking-tight text-white">Nusantara Resto</div>
+                <div class="min-w-0">
+                    <div class="font-bold text-base tracking-tight text-white truncate">{{ $appSetting->restaurant_name }}</div>
                     <div class="text-xs text-slate-400">Point of Sale System</div>
                 </div>
             </a>
@@ -84,6 +85,12 @@
                    class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition {{ request()->routeIs('users.*') ? 'bg-amber-500 text-slate-950 font-semibold shadow-sm' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
                     <span>👥</span>
                     <span>Kelola Pegawai</span>
+                </a>
+
+                <a href="{{ route('settings.index') }}"
+                   class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition {{ request()->routeIs('settings.*') ? 'bg-amber-500 text-slate-950 font-semibold shadow-sm' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                    <span>⚙️</span>
+                    <span>Pengaturan</span>
                 </a>
             @endif
         </nav>

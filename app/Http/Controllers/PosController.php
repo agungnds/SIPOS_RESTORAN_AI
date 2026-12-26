@@ -8,6 +8,7 @@ use App\Http\Requests\StoreOrderRequest;
 use App\Models\Category;
 use App\Models\Order;
 use App\Models\Product;
+use App\Models\Setting;
 use App\Services\OrderService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -55,12 +56,22 @@ class PosController extends Controller
     {
         $order = $orderService->createOrder($request->user(), $request->validated());
 
+        $setting = Setting::current();
+
         if ($request->expectsJson()) {
             return response()->json([
                 'message' => 'Transaksi berhasil disimpan!',
                 'order' => $order,
                 'receipt_url' => route('pos.receipt', $order),
+                'auto_print' => $setting->auto_print,
             ], 201);
+        }
+
+        if ($setting->auto_print) {
+            return redirect()
+                ->route('pos.index')
+                ->with('print_receipt_url', route('pos.receipt', ['order' => $order, 'embed' => 1]))
+                ->with('success', "Transaksi {$order->invoice_number} berhasil diproses & dicetak!");
         }
 
         return redirect()
@@ -71,7 +82,8 @@ class PosController extends Controller
     public function receipt(Order $order): View
     {
         $order->load(['items', 'cashier']);
+        $setting = Setting::current();
 
-        return view('pos.receipt', compact('order'));
+        return view('pos.receipt', compact('order', 'setting'));
     }
 }

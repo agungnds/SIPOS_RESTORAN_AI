@@ -10,6 +10,7 @@ use App\Enums\UserRole;
 use App\Models\Category;
 use App\Models\Order;
 use App\Models\Product;
+use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -348,5 +349,67 @@ class RestaurantPosTest extends TestCase
             ->json('signature');
 
         $this->assertNotSame($initialSignature, $updatedSignature);
+    }
+
+    public function test_super_user_can_update_settings_and_enable_auto_print_pos_flow(): void
+    {
+        $superUser = User::factory()->superUser()->create();
+        $admin = User::factory()->admin()->create();
+        $staff = User::factory()->staff()->create();
+
+        // Hanya Super User yang dapat membuka Pengaturan
+        $this->actingAs($admin)->get('/settings')->assertForbidden();
+        $this->actingAs($staff)->get('/settings')->assertForbidden();
+        $this->actingAs($superUser)->get('/settings')->assertOk();
+
+        // Super User mengubah nama resto, header, footer, dan mengaktifkan auto_print
+        $this->actingAs($superUser)->put('/settings', [
+            'restaurant_name' => 'Warung Sedap Malam',
+            'auto_print' => true,
+            'receipt_header' => "Jl. Sudirman No. 10\nJakarta Pusat",
+            'receipt_footer' => 'Wifi: SedapGratis123',
+        ])->assertRedirect(route('settings.index'));
+
+        $setting = Setting::current();
+        $this->assertSame('Warung Sedap Malam', $setting->restaurant_name);
+        $this->assertTrue($setting->auto_print);
+
+        // Nama restoran baru tampil di sidebar dashboard
+        $this->actingAs($superUser)
+            ->get('/dashboard')
+            ->assertSee('Warung Sedap Malam');
+
+        // Saat auto_print aktif, checkout POS langsung kembali ke /pos (bukan ke halaman struk)
+        $category = Category::create(['name' => 'Makanan', 'slug' => 'makanan', 'is_active' => true]);
+        $product = Product::create([
+            'category_id' => $category->id,
+            'sku' => 'MKN-321',
+            'name' => 'Ayam Penyet',
+            'slug' => 'ayam-penyet',
+            'price' => 30000,
+            'is_available' => true,
+        ]);
+
+        $checkoutResponse = $this->actingAs($staff)->post('/pos/orders', [
+            'order_type' => OrderType::DineIn->value,
+            'payment_method' => PaymentMethod::Cash->value,
+            'paid_amount' => 50000,
+            'items' => [
+                ['product_id' => $product->id, 'quantity' => 1],
+            ],
+        ]);
+
+        $order = Order::firstOrFail();
+        $checkoutResponse
+            ->assertRedirect(route('pos.index'))
+            ->assertSessionHas('print_receipt_url', route('pos.receipt', ['order' => $order, 'embed' => 1]));
+
+        // Struk menampilkan nama resto, header, dan footer baru
+        $this->actingAs($staff)
+            ->get(route('pos.receipt', $order))
+            ->assertOk()
+            ->assertSee('Warung Sedap Malam')
+            ->assertSee('Jl. Sudirman No. 10')
+            ->assertSee('Wifi: SedapGratis123');
     }
 }

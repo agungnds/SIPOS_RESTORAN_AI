@@ -5,6 +5,10 @@
 @section('subheader', 'Pilih menu makanan/minuman, atur meja atau takeaway, dan proses pembayaran.')
 
 @section('content')
+@if(session('print_receipt_url'))
+    <iframe src="{{ session('print_receipt_url') }}" class="hidden" title="Auto Print Struk"></iframe>
+@endif
+
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
     <!-- Katalog Menu (Kiri - 7/12 atau 8/12) -->
     <div class="lg:col-span-7 xl:col-span-8 space-y-4">

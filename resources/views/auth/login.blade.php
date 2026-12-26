@@ -1,9 +1,10 @@
+@php($appSetting = \App\Models\Setting::current())
 <!DOCTYPE html>
 <html lang="id" class="h-full bg-slate-900">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Masuk Sistem — {{ config('app.name') }}</title>
+    <title>Masuk Sistem — {{ $appSetting->restaurant_name }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="h-full font-sans antialiased text-slate-800 flex items-center justify-center p-4 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
@@ -13,7 +14,7 @@
             <div class="w-14 h-14 mx-auto rounded-2xl bg-slate-950 text-amber-400 flex items-center justify-center text-3xl shadow-md mb-3">
                 🍽️
             </div>
-            <h1 class="text-xl font-extrabold tracking-tight">Nusantara Resto POS</h1>
+            <h1 class="text-xl font-extrabold tracking-tight">{{ $appSetting->restaurant_name }} POS</h1>
             <p class="text-xs font-medium text-slate-900/80 mt-1">Sistem Kasir & Manajemen Restoran</p>
         </div>
 
