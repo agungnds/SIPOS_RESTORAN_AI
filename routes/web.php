@@ -9,8 +9,32 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\SalesReportController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\UserController;
+use App\Models\Product;
+use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Schema;
+
+Route::get('/_init', function () {
+    if (! getenv('VERCEL')) {
+        abort(404);
+    }
+
+    if (! Schema::hasTable('users')) {
+        Artisan::call('migrate', ['--force' => true]);
+    }
+
+    if (User::count() === 0) {
+        Artisan::call('db:seed', ['--force' => true]);
+    }
+
+    return response()->json([
+        'status' => 'ok',
+        'users' => User::count(),
+        'products' => Product::count(),
+    ]);
+});
 
 Route::get('/', function (Request $request) {
     if ($request->user()?->isChef()) {
