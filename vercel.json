@@ -9,6 +9,14 @@
   },
   "routes": [
     {
+      "src": "^/$",
+      "dest": "/api/index.php"
+    },
+    {
+      "src": "/index\\.php$",
+      "dest": "/api/index.php"
+    },
+    {
       "src": "/(build|images)/.*",
       "headers": {
         "cache-control": "public, max-age=31536000, immutable"
