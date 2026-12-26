@@ -1,0 +1,87 @@
+{
+  "MKN-001": {
+    "file": "images/menu/mkn-001.jpg",
+    "source_page": "https://en.wikipedia.org/wiki/Nasi_goreng",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Nasi_Goreng_Kampung_%2811967588375%29.jpg/330px-Nasi_Goreng_Kampung_%2811967588375%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "MKN-002": {
+    "file": "images/menu/mkn-002.jpg",
+    "source_page": "https://en.wikipedia.org/wiki/Oxtail_soup",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Oxtail_soup_with_sliced_bread-93321.jpg/330px-Oxtail_soup_with_sliced_bread-93321.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "MKN-003": {
+    "file": "images/menu/mkn-003.jpg",
+    "source_page": "https://id.wikipedia.org/wiki/Sate_madura",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Sate_ayam_madura.jpg/330px-Sate_ayam_madura.jpg?utm_source=id.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "MKN-004": {
+    "file": "images/menu/mkn-004.jpg",
+    "source_page": "https://en.wikipedia.org/wiki/Konro",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Sop_Konro.JPG/330px-Sop_Konro.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "MKN-005": {
+    "file": "images/menu/mkn-005.jpg",
+    "source_page": "https://en.wikipedia.org/wiki/Ayam_Taliwang",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Ayam_bakar_khas_Taliwang_2.JPG/330px-Ayam_bakar_khas_Taliwang_2.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "MKN-006": {
+    "file": "images/menu/mkn-006.jpg",
+    "source_page": "https://en.wikipedia.org/wiki/Ikan_goreng",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Gurame_Goreng_Kipas_2.JPG/330px-Gurame_Goreng_Kipas_2.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "MIE-001": {
+    "file": "images/menu/mie-001.jpg",
+    "source_page": "https://en.wikipedia.org/wiki/Mie_goreng",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Mi_Goreng_GM.jpg/330px-Mi_Goreng_GM.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "MIE-002": {
+    "file": "images/menu/mie-002.jpg",
+    "source_page": "https://en.wikipedia.org/wiki/Bakso",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Bakso_mi_bihun.jpg/330px-Bakso_mi_bihun.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "MIE-003": {
+    "file": "images/menu/mie-003.jpg",
+    "source_page": "https://en.wikipedia.org/wiki/Kwetiau_goreng",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Indonesian_fried_kwetiau.JPG/330px-Indonesian_fried_kwetiau.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "CML-001": {
+    "file": "images/menu/cml-001.jpg",
+    "source_page": "https://en.wikipedia.org/wiki/Tahu_goreng",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Indonesia_Tahu_goreng.JPG/330px-Indonesia_Tahu_goreng.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "CML-002": {
+    "file": "images/menu/cml-002.jpg",
+    "source_page": "https://en.wikipedia.org/wiki/Lumpia",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Loenpia_Semarang.JPG/330px-Loenpia_Semarang.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "CML-003": {
+    "file": "images/menu/cml-003.jpg",
+    "source_page": "https://en.wikipedia.org/wiki/Mendoan",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Mendoan.jpg/330px-Mendoan.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "MNM-001": {
+    "file": "images/menu/mnm-001.jpg",
+    "source_page": "https://en.wikipedia.org/wiki/Iced_tea",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Iced_Tea_from_flickr.jpg/330px-Iced_Tea_from_flickr.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "MNM-002": {
+    "file": "images/menu/mnm-002.jpg",
+    "source_page": "https://en.wikipedia.org/wiki/Iced_coffee",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Affogato_al_Caffe.jpg/330px-Affogato_al_Caffe.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "MNM-003": {
+    "file": "images/menu/mnm-003.jpg",
+    "source_page": "https://en.wikipedia.org/wiki/Orange_juice",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Orangejuice.jpg/330px-Orangejuice.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "DST-001": {
+    "file": "images/menu/dst-001.jpg",
+    "source_page": "https://en.wikipedia.org/wiki/Banana_fritter",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Banana_Fritters_and_tea.jpg/330px-Banana_Fritters_and_tea.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  "DST-002": {
+    "file": "images/menu/dst-002.jpg",
+    "source_page": "https://en.wikipedia.org/wiki/Cendol",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Kampung_Paya_Jaras_Tengah%2C_Selangor_20250112_111330.jpg/330px-Kampung_Paya_Jaras_Tengah%2C_Selangor_20250112_111330.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  }
+}
