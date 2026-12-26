@@ -86,7 +86,17 @@ return [
 
         'pgsql' => [
             'driver' => 'pgsql',
-            'url' => env('DB_URL', env('POSTGRES_URL', env('DATABASE_URL'))),
+            'url' => (static function () {
+                $url = env('DB_URL', env('POSTGRES_URL', env('DATABASE_URL')));
+                if (is_string($url) && str_contains($url, '.neon.tech') && ! str_contains($url, 'options=')) {
+                    $host = (string) parse_url($url, PHP_URL_HOST);
+                    $endpoint = preg_replace('/-pooler$/', '', explode('.', $host)[0]);
+                    $sep = str_contains($url, '?') ? '&' : '?';
+                    $url .= "{$sep}options=endpoint%3D{$endpoint}";
+                }
+
+                return $url;
+            })(),
             'host' => env('DB_HOST', '127.0.0.1'),
             'port' => env('DB_PORT', '5432'),
             'database' => env('DB_DATABASE', 'laravel'),
