@@ -26,4 +26,11 @@ foreach ([
     $_SERVER[$key] = $value;
 }
 
+// Neon Postgres SNI fallback: teruskan endpoint ID ke libpq melalui PGOPTIONS
+$pgHost = getenv('PGHOST') ?: (parse_url((string) (getenv('POSTGRES_URL') ?: getenv('DATABASE_URL') ?: ''), PHP_URL_HOST) ?: '');
+if ($pgHost !== '' && str_contains($pgHost, '.neon.tech') && ! getenv('PGOPTIONS')) {
+    $endpoint = preg_replace('/-pooler$/', '', explode('.', $pgHost)[0]);
+    putenv("PGOPTIONS=endpoint={$endpoint}");
+}
+
 require __DIR__.'/../public/index.php';
